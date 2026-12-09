@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Ghibli y Empatía en Ciencias Sociales · Educación Primaria</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF8F4',
+            paper: '#FFFFFF',
+            stonewarm: '#F1EDE4',
+            borderwarm: '#E2DDD2',
+            ink: '#1F2933',
+            inkmuted: '#52606D',
+            ghibli: {
+              DEFAULT: '#2E5A44',
+              dark: '#214232',
+              light: '#EDF4F0',
+              mid: '#4A7C63'
+            },
+            terracotta: {
+              DEFAULT: '#B85D3B',
+              light: '#FBF1EC'
+            },
+            skycalm: {
+              DEFAULT: '#3B627E',
+              light: '#EEF3F7'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Lora"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F4;
+      color: #1F2933;
+      overflow-x: hidden;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .tab-active {
+      background-color: #2E5A44;
+      color: #FFFFFF;
+      border-color: #2E5A44;
+    }
+    .nav-pill-active {
+      background-color: #EDF4F0;
+      color: #2E5A44;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-ghibli-light selection:text-ghibli-dark">
+<!-- Chosen Palette: Serene Totoro Forest & Washi Paper -->
+<!-- Application Structure Plan: Se ha diseñado una arquitectura de información modular orientada a la toma de decisiones docentes e investigadoras en 6 bloques temáticos navegables: (1) Panorama y Evidencia Empírica, que sintetiza la tesis central del informe y visualiza los datos del piloto ABC en Madrid junto con la matriz comparativa de 6 estudios; (2) Fundamentos Psicopedagógicos y Currículo LOMLOE, que integra la evolución evolutiva de 6 a 12 años (Selman, Hoffman, Sobel), los saberes del RD 157/2022 y el marco BFI mediante un explorador interactivo por ciclos y un gráfico radar; (3) Catálogo Curado y Rúbrica de Selección, que combina un filtro filmográfico de 9 obras con una calculadora interactiva de la rúbrica corregida de 6 dimensiones y filtro obligatorio ICAA +12; (4) Arquitectura Metodológica (Situaciones de Aprendizaje ABC), que despliega las 4 fases de aula, las rutinas del Project Zero y 3 modelos curriculares completos por ciclo; (5) Evaluación Formativa y Psicométrica, que cruza la rúbrica de 4 niveles de progresión con una comparativa visual de fiabilidad de escalas validadas (TECA, IECA, EmQue-CA, EDI, RTT); y (6) Inclusión (DUA), Marco Legal (TRLPI) y Hoja de Ruta Institucional. Esta estructura prioriza la consulta operativa y la exploración no lineal frente a la lectura lineal del informe original. -->
+<!-- Visualization & Content Choices: (1) Gráfico de barras interactivo en Chart.js (Canvas) para contrastar los resultados y brechas del estudio piloto ABC en Madrid y la alfabetización audiovisual docente -> Goal: Comparar evidencia y detectar puntos críticos -> Interacción: selector de vista entre retos docentes/brecha formativa y satisfacción por curso -> Justificación: permite visualizar rápidamente la caída en 5.º de Primaria y el cuello de botella analítico. (2) Gráfico radar en Chart.js (Canvas) para comparar el perfil evolutivo y curricular de los 3 ciclos de Primaria -> Goal: Organizar y comparar progresión 6-12 años -> Interacción: sincronizado con botones de ciclo -> Justificación: sintetiza la convergencia entre psicología evolutiva y RD 157/2022. (3) Calculadora interactiva en HTML/JS de la Rúbrica Corregida de Selección Filmográfica -> Goal: Aplicar criterios de selección y salvaguardas éticas -> Interacción: deslizadores de puntuación y filtro excluyente +12 -> Justificación: operacionaliza la corrección propuesta al instrumento de García Gómez et al. (2025). (4) Gráfico de barras horizontales en Chart.js (Canvas) para comparar la fiabilidad interna (alfa de Cronbach) de los instrumentos psicométricos -> Goal: Informar y comparar rigor métrico -> Interacción: filtro por ciclo educativo. (5) Asistentes interactivos HTML/CSS/JS para Situaciones de Aprendizaje, DUA y escenario legal TRLPI Art. 32. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-40 bg-washi/95 backdrop-blur border-b border-borderwarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <a href="#inicio" class="flex items-center gap-2.5 shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-ghibli text-white text-lg font-bold shadow-sm">🍃</span>
+          <div class="leading-tight">
+            <span class="font-serif font-bold text-base sm:text-lg text-ink block">Studio Ghibli &amp; Empatía</span>
+            <span class="text-[11px] uppercase tracking-wider text-ghibli font-semibold hidden sm:block">Ciencias Sociales · Educación Primaria</span>
+          </div>
+        </a>
+        <nav aria-label="Navegación principal" class="flex items-center gap-1 overflow-x-auto py-1 text-xs sm:text-sm">
+          <a href="#evidencia" class="nav-link px-3 py-1.5 rounded-full text-inkmuted hover:text-ghibli hover:bg-ghibli-light/60 whitespace-nowrap transition">1. Evidencia</a>
+          <a href="#fundamentos" class="nav-link px-3 py-1.5 rounded-full text-inkmuted hover:text-ghibli hover:bg-ghibli-light/60 whitespace-nowrap transition">2. Psicopedagogía y LOMLOE</a>
+          <a href="#catalogo" class="nav-link px-3 py-1.5 rounded-full text-inkmuted hover:text-ghibli hover:bg-ghibli-light/60 whitespace-nowrap transition">3. Catálogo y Rúbrica</a>
+          <a href="#metodologia" class="nav-link px-3 py-1.5 rounded-full text-inkmuted hover:text-ghibli hover:bg-ghibli-light/60 whitespace-nowrap transition">4. Secuencia ABC</a>
+          <a href="#evaluacion" class="nav-link px-3 py-1.5 rounded-full text-inkmuted hover:text-ghibli hover:bg-ghibli-light/60 whitespace-nowrap transition">5. Evaluación</a>
+          <a href="#implementacion" class="nav-link px-3 py-1.5 rounded-full text-inkmuted hover:text-ghibli hover:bg-ghibli-light/60 whitespace-nowrap transition">6. DUA y Legalidad</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-20">
+
+    <section class="bg-paper border border-borderwarm rounded-2xl p-6 sm:p-10 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ghibli bg-ghibli-light px-3 py-1 rounded-full">
+            <span>🎬 Aprendizaje Basado en el Cine (ABC)</span>
+            <span>·</span>
+            <span>Real Decreto 157/2022 (LOMLOE)</span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-4xl font-bold text-ink leading-tight">
+            Studio Ghibli como recurso didáctico para trabajar la empatía en Ciencias Sociales en Educación Primaria
+          </h1>
+          <p class="text-base sm:text-lg text-inkmuted leading-relaxed">
+            El cine de animación de Studio Ghibli ofrece personajes moralmente complejos, pausas contemplativas (<em class="font-serif text-ink">ma</em>), protagonismo femenino basado en la ética del cuidado y conflictos sociales estructurantes. Sin embargo, <strong>proyectar una película no genera empatía ni pensamiento social de forma automática</strong>: solo una mediación docente rigurosa —mediante visionado fragmentado, rutinas de toma de perspectiva y contraste con fuentes reales— transforma la resonancia emocional en ciudadanía crítica.
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="bg-stonewarm/70 border border-borderwarm rounded-xl p-3.5">
+              <div class="text-2xl font-bold text-ghibli">4,22 / 5</div>
+              <div class="text-xs text-inkmuted mt-0.5">Valoración del alumnado en piloto ABC (Madrid)</div>
+            </div>
+            <div class="bg-stonewarm/70 border border-borderwarm rounded-xl p-3.5">
+              <div class="text-2xl font-bold text-ghibli">100 %</div>
+              <div class="text-xs text-inkmuted mt-0.5">Respaldo docente a la metodología ABC</div>
+            </div>
+            <div class="bg-terracotta-light border border-terracotta/20 rounded-xl p-3.5">
+              <div class="text-2xl font-bold text-terracotta">31,7 %</div>
+              <div class="text-xs text-inkmuted mt-0.5">Futuros docentes plenamente competentes en creación</div>
+            </div>
+            <div class="bg-skycalm-light border border-skycalm/20 rounded-xl p-3.5">
+              <div class="text-2xl font-bold text-skycalm">4 Fases</div>
+              <div class="text-xs text-inkmuted mt-0.5">Secuencia operativa de Situación de Aprendizaje</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-stonewarm/60 border border-borderwarm rounded-xl p-5 space-y-4">
+          <h2 class="font-serif font-bold text-lg text-ink flex items-center gap-2">
+            <span>🧭</span> Arquitectura del Informe Interactivo
+          </h2>
+          <p class="text-xs text-inkmuted leading-relaxed">
+            Este entorno traduce la evidencia académica y normativa en herramientas prácticas para equipos docentes de 1.º a 6.º de Primaria:
+          </p>
+          <ul class="space-y-2.5 text-xs sm:text-sm">
+            <li class="flex items-start gap-2.5 bg-paper p-2.5 rounded-lg border border-borderwarm">
+              <span class="text-ghibli font-bold">01</span>
+              <span><strong>Diagnóstico empírico:</strong> supera el «sesgo ecologista» y el uso del cine como mero pretexto recreativo.</span>
+            </li>
+            <li class="flex items-start gap-2.5 bg-paper p-2.5 rounded-lg border border-borderwarm">
+              <span class="text-ghibli font-bold">02</span>
+              <span><strong>Calibración 6–12 años:</strong> alinea Selman, Hoffman y Sobel con <em>Sociedades y territorios</em>.</span>
+            </li>
+            <li class="flex items-start gap-2.5 bg-paper p-2.5 rounded-lg border border-borderwarm">
+              <span class="text-ghibli font-bold">03</span>
+              <span><strong>Filtro ético y catálogo:</strong> aplica la rúbrica ampliada de 6 dimensiones y control de edad ICAA.</span>
+            </li>
+            <li class="flex items-start gap-2.5 bg-paper p-2.5 rounded-lg border border-borderwarm">
+              <span class="text-ghibli font-bold">04</span>
+              <span><strong>Diseño de aula y rigor:</strong> despliega Situaciones de Aprendizaje, rúbricas, DUA y marco legal TRLPI.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidencia" class="space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-ghibli">Bloque 1 · Estado de la cuestión y especificidad estética</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Evidencia empírica, brechas docentes y rasgos propios de Studio Ghibli</h2>
+        <p class="text-sm sm:text-base text-inkmuted leading-relaxed">
+          Esta sección sintetiza los hallazgos empíricos obtenidos en escuelas de Educación Primaria y facultades de Educación en España e Iberoamérica, junto con los rasgos narrativos que distinguen a Studio Ghibli frente a la animación comercial. Explore el gráfico interactivo para examinar los resultados del piloto madrileño de Aprendizaje Basado en el Cine (ABC) y filtre la tabla de estudios para identificar los obstáculos que impiden aprovechar el trasfondo social de estas películas.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-serif font-bold text-lg text-ink">Datos clave de investigación en aula</h3>
+              <div class="inline-flex rounded-lg border border-borderwarm p-0.5 bg-stonewarm text-xs">
+                <button type="button" id="btnChartMadrid" class="px-2.5 py-1 rounded-md font-semibold tab-active transition">Piloto ABC (Madrid)</button>
+                <button type="button" id="btnChartBrechas" class="px-2.5 py-1 rounded-md font-semibold text-inkmuted hover:text-ink transition">Brechas Docentes</button>
+              </div>
+            </div>
+            <p id="chartEmpiricalDesc" class="text-xs text-inkmuted leading-relaxed">
+              Mediana de satisfacción estudiantil por curso (escala 1–5, N = 117 respuestas válidas) en el CEIP Tomé y Orgaz (García Gómez et al., 2025). Destaca la caída significativa en 5.º curso (mediana 3) frente a 1.º, 2.º y 4.º, lo que exige mayor densidad cognitiva en preadolescencia.
+            </p>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="chartEmpirical"></canvas>
+          </div>
+
+          <div class="bg-ghibli-light/70 border border-ghibli/20 rounded-xl p-3 text-xs text-ink">
+            <strong>Conclusión operativa:</strong> El entusiasta respaldo en Primaria (4,22/5) convive con limitaciones metodológicas (centro único, 4 semanas, rúbrica sin validar) y con la dificultad docente para ajustar filmes a objetivos curriculares (5/9 docentes) y gestionar el tiempo (3/9).
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <h3 class="font-serif font-bold text-lg text-ink">¿Por qué Studio Ghibli aporta un valor diferencial en Ciencias Sociales?</h3>
+          <p class="text-xs text-inkmuted leading-relaxed">
+            Frente al canon comercial maniqueo, la filmografía de Hayao Miyazaki e Isao Takahata ofrece atributos pedagógicos documentados, aunque exige mediar tres sesgos culturales explícitos:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1">
+              <div class="font-bold text-ghibli flex items-center gap-1.5"><span>🎭</span> Complejidad sin villanos puros</div>
+              <p class="text-inkmuted">Personajes falibles con motivaciones entrecruzadas y finales abiertos o agridulces que desmontan estereotipos dicotómicos (Monleón Oliva, 2020).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1">
+              <div class="font-bold text-skycalm flex items-center gap-1.5"><span>⏸️</span> El valor del <em>ma</em> (間)</div>
+              <p class="text-inkmuted">Pausas silenciosas y contemplativas entre acciones que funcionan como mecanismo integrado de regulación atencional y conexión afectiva (Miyazaki, 2002).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1">
+              <div class="font-bold text-ghibli flex items-center gap-1.5"><span>🤝</span> Coeducación y ética del cuidado</div>
+              <p class="text-inkmuted">Protagonistas femeninas activas e independientes centradas en la sostenibilidad de la vida, la amistad entre iguales y la ecodependencia (Aguado &amp; Martínez, 2019).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1">
+              <div class="font-bold text-terracotta flex items-center gap-1.5"><span>🌍</span> Problemáticas sociales reales</div>
+              <p class="text-inkmuted">Guerra y cultura de paz (<em>El castillo ambulante</em>), migración y trabajo (<em>Chihiro</em>), transformación territorial (<em>Pompoko</em>) y redes vecinales (<em>Totoro</em>).</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-terracotta-light border border-terracotta/25 space-y-1.5 text-xs">
+            <div class="font-bold text-terracotta">⚠️ Tres cautelas críticas que el docente debe mediar en el aula:</div>
+            <ul class="list-disc pl-4 space-y-1 text-inkmuted">
+              <li><strong>Sesgo espiritual sintoísta:</strong> complementar con actividades de pluralismo cultural y religioso (Monleón Oliva, 2020).</li>
+              <li><strong>Prevención del orientalismo:</strong> situar cada obra en coordenadas históricas y sociales reales evitando estereotipos exóticos.</li>
+              <li><strong>Mediación folclórica:</strong> contextualizar referencias tradicionales (como los grabados <em>ukiyo-e</em> de <em>tanukis</em> en <em>Pompoko</em>) y superar el <strong>«sesgo ecologista»</strong> (Sánchez Domínguez, 2020).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif font-bold text-lg text-ink">Síntesis comparativa de la evidencia empírica revisada</h3>
+            <p class="text-xs text-inkmuted">Filtre por ámbito de estudio para inspeccionar muestras, hallazgos y limitaciones metodológicas.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-study-filter="all" class="study-filter-btn px-3 py-1.5 rounded-full border border-borderwarm tab-active transition">Todos (6)</button>
+            <button type="button" data-study-filter="primaria" class="study-filter-btn px-3 py-1.5 rounded-full border border-borderwarm bg-stonewarm text-inkmuted hover:text-ink transition">Aula Primaria</button>
+            <button type="button" data-study-filter="docentes" class="study-filter-btn px-3 py-1.5 rounded-full border border-borderwarm bg-stonewarm text-inkmuted hover:text-ink transition">Formación Docente y Revisión</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-borderwarm bg-stonewarm/70 text-ink font-semibold">
+                <th class="p-3 rounded-tl-lg">Estudio y contexto</th>
+                <th class="p-3">Muestra y enfoque</th>
+                <th class="p-3">Hallazgos principales</th>
+                <th class="p-3 rounded-tr-lg">Brecha o limitación crítica</th>
+              </tr>
+            </thead>
+            <tbody id="studiesTableBody" class="divide-y divide-borderwarm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="fundamentos" class="space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-ghibli">Bloque 2 · Psicología evolutiva, didáctica disciplinar y marco LOMLOE</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Calibración evolutiva (6–12 años), empatía histórica y encaje curricular</h2>
+        <p class="text-sm sm:text-base text-inkmuted leading-relaxed">
+          Trabajar la empatía en Ciencias Sociales exige articular su desarrollo psicoevolutivo (Selman, Hoffman y Sobel) con los conceptos disciplinares de empatía histórica y alteridad, evitando tanto el presentismo como la ecofobia. Seleccione un ciclo educativo para explorar cómo se alinean las capacidades infantiles con los saberes básicos del bloque <em>Sociedades y territorios</em> (Real Decreto 157/2022) y el marco europeo de alfabetización fílmica (BFI).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-serif font-bold text-lg text-ink">Explorador evolutivo y curricular por ciclos</h3>
+            <div class="inline-flex rounded-xl border border-borderwarm p-1 bg-stonewarm text-xs">
+              <button type="button" data-cycle-tab="c1" class="cycle-tab-btn px-3 py-1.5 rounded-lg font-semibold tab-active transition">1.º Ciclo (6–8 años)</button>
+              <button type="button" data-cycle-tab="c2" class="cycle-tab-btn px-3 py-1.5 rounded-lg font-semibold text-inkmuted hover:text-ink transition">2.º Ciclo (8–10 años)</button>
+              <button type="button" data-cycle-tab="c3" class="cycle-tab-btn px-3 py-1.5 rounded-lg font-semibold text-inkmuted hover:text-ink transition">3.º Ciclo (10–12 años)</button>
+            </div>
+          </div>
+
+          <div id="cycleDetailPanel" class="space-y-4"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-serif font-bold text-lg text-ink">Perfil competencial por ciclo (6–12 años)</h3>
+            <p class="text-xs text-inkmuted leading-relaxed">
+              Comparativa visual de la maduración progresiva en cinco dimensiones psicopedagógicas del informe. Al pulsar cada ciclo a la izquierda, se resalta su perfil específico en el radar.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="chartDevelopment"></canvas>
+          </div>
+          <div class="p-3 rounded-xl bg-skycalm-light border border-skycalm/20 text-xs text-ink">
+            <strong>Alerta empírica (Flavell / Bryant, 6–13 años):</strong> La toma de perspectiva crece con la edad (r = 0,18; p = 0,015), pero presenta una correlación global negativa con la empatía autoinformada (r = -0,20; p = 0,006): comprender el sufrimiento sin regulación emocional puede provocar evitación o sobrecarga.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-paper border border-borderwarm rounded-2xl p-5 space-y-2.5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ghibli bg-ghibli-light px-2.5 py-1 rounded-full">
+            <span>🏛️</span> Empatía Histórica (Endacott &amp; Brooks)
+          </div>
+          <h4 class="font-serif font-bold text-base text-ink">Tres pilares inseparables contra el presentismo</h4>
+          <p class="text-xs text-inkmuted leading-relaxed">
+            Exige integrar: (1) <strong>Contextualización histórica</strong> (normas y condiciones de otra época), (2) <strong>Toma de perspectiva</strong> (creencias y motivaciones de los actores) y (3) <strong>Conexión afectiva</strong> regulada con fuentes reales, evitando la <em>interferencia emocional</em> (Foster, 2001) y superando los niveles de Ashby y Lee.
+          </p>
+        </div>
+
+        <div class="bg-paper border border-borderwarm rounded-2xl p-5 space-y-2.5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-skycalm bg-skycalm-light px-2.5 py-1 rounded-full">
+            <span>🧠</span> Mecanismos Fílmicos (Nussbaum / Igartua)
+          </div>
+          <h4 class="font-serif font-bold text-base text-ink">De la simulación encarnada a la reflexión crítica</h4>
+          <p class="text-xs text-inkmuted leading-relaxed">
+            El cine activa la <strong>simulación encarnada</strong> (Gallese y Guerra) y la <strong>imaginación narrativa</strong> (Nussbaum). Según la Escala EDI (Igartua y Páez), la <strong>identificación con los personajes</strong> media el cambio de actitudes hacia colectivos estigmatizados e impulsa una mayor elaboración cognitiva en el diálogo posterior.
+          </p>
+        </div>
+
+        <div class="bg-paper border border-borderwarm rounded-2xl p-5 space-y-2.5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-2.5 py-1 rounded-full">
+            <span>🎞️</span> Alfabetización Fílmica (BFI &amp; UNESCO)
+          </div>
+          <h4 class="font-serif font-bold text-base text-ink">Las «3 Cs»: Cultural, Crítica y Creativa</h4>
+          <p class="text-xs text-inkmuted leading-relaxed">
+            Para superar el uso pasivo del cine, el marco del British Film Institute articula: (1) <strong>Cultural</strong> (encuentro entre sociedades), (2) <strong>Crítica</strong> (leer cómo encuadre, color y silencio construyen emoción) y (3) <strong>Creativa</strong> (producir relatos audiovisuales propios), en sintonía con el currículo MIL de la UNESCO.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-ghibli">Bloque 3 · Curaduría filmográfica y salvaguardas éticas</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Catálogo curado por ciclos y rúbrica corregida de selección</h2>
+        <p class="text-sm sm:text-base text-inkmuted leading-relaxed">
+          La selección rigurosa de cada largometraje fue el principal reto señalado por el profesorado (5/9 docentes). Aquí puede filtrar las nueve películas analizadas en el informe según ciclo, eje de Ciencias Sociales y calificación oficial por edades, así como utilizar la calculadora interactiva que incorpora las dos correcciones críticas a la rúbrica piloto de García Gómez et al. (2025).
+        </p>
+      </div>
+
+      <div class="bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-borderwarm pb-4">
+          <div>
+            <h3 class="font-serif font-bold text-lg text-ink">Matriz filmográfica curada de Studio Ghibli</h3>
+            <p class="text-xs text-inkmuted">Se distingue expresamente la idoneidad por ciclo, ejes del RD 157/2022 y cautelas frente a sobrecarga emocional o sesgos culturales.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-film-filter="all" class="film-filter-btn px-3 py-1.5 rounded-full border border-borderwarm tab-active transition">Todas (9)</button>
+            <button type="button" data-film-filter="c1" class="film-filter-btn px-3 py-1.5 rounded-full border border-borderwarm bg-stonewarm text-inkmuted hover:text-ink transition">1.º Ciclo (6–8)</button>
+            <button type="button" data-film-filter="c2" class="film-filter-btn px-3 py-1.5 rounded-full border border-borderwarm bg-stonewarm text-inkmuted hover:text-ink transition">2.º Ciclo (8–10)</button>
+            <button type="button" data-film-filter="c3" class="film-filter-btn px-3 py-1.5 rounded-full border border-borderwarm bg-stonewarm text-inkmuted hover:text-ink transition">3.º Ciclo (10–12)</button>
+            <button type="button" data-film-filter="cautela" class="film-filter-btn px-3 py-1.5 rounded-full border border-borderwarm bg-terracotta-light text-terracotta hover:bg-terracotta/15 transition">Frontera +12 / Excluidas</button>
+          </div>
+        </div>
+
+        <div id="filmsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ghibli bg-ghibli-light px-2.5 py-1 rounded-full">
+            <span>📐</span> Herramienta Interactiva · Rúbrica Ampliada (0–30 puntos)
+          </div>
+          <h3 class="font-serif font-bold text-lg text-ink">Simulador de evaluación previa de películas para Ciencias Sociales</h3>
+          <p class="text-xs sm:text-sm text-inkmuted leading-relaxed">
+            La rúbrica piloto original (25 puntos) carecía de filtro legal de edad, permitiendo asignar títulos +12 como <em>La princesa Mononoke</em> a 5.º–6.º de Primaria. Esta herramienta integra las dos correcciones obligatorias del informe: (1) <strong>Filtro excluyente previo (Apto/No Apto)</strong> según calificación ICAA y riesgo traumático, y (2) <strong>6.ª dimensión de Pertinencia en Ciencias Sociales</strong> (exigiendo al menos dos subbloques de <em>Sociedades y territorios</em>).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="p-3.5 rounded-xl bg-terracotta-light border border-terracotta/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-terracotta uppercase">Paso 0 · Filtro Excluyente Previo (ICAA y Protección Emocional)</div>
+                <div class="text-xs text-inkmuted">¿La película es apta para menores de 12 años y carece de violencia gráfica o duelo traumático desbordante?</div>
+              </div>
+              <select id="rubricAgeFilter" class="bg-paper border border-terracotta/40 rounded-lg px-3 py-1.5 text-xs font-semibold text-ink focus:outline-none">
+                <option value="apto">✅ Apta para edad del ciclo (Pasa filtro)</option>
+                <option value="frontera">⚠️ Calificación +12 (Solo fragmentos acotados en 6.º)</option>
+                <option value="noapto">🚫 No Apta / Estrés traumático (Reservar para ESO)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1.5">
+                <div class="flex justify-between font-semibold">
+                  <span>1. Mensaje y temas educativos</span>
+                  <span id="valDim1" class="text-ghibli font-bold">5 / 5</span>
+                </div>
+                <input type="range" id="dim1" min="0" max="5" value="5" class="w-full accent-ghibli" />
+              </div>
+
+              <div class="p-3 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1.5">
+                <div class="flex justify-between font-semibold">
+                  <span>2. Adecuación evolutiva</span>
+                  <span id="valDim2" class="text-ghibli font-bold">4 / 5</span>
+                </div>
+                <input type="range" id="dim2" min="0" max="5" value="4" class="w-full accent-ghibli" />
+              </div>
+
+              <div class="p-3 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1.5">
+                <div class="flex justify-between font-semibold">
+                  <span>3. Diversidad y representación</span>
+                  <span id="valDim3" class="text-ghibli font-bold">4 / 5</span>
+                </div>
+                <input type="range" id="dim3" min="0" max="5" value="4" class="w-full accent-ghibli" />
+              </div>
+
+              <div class="p-3 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1.5">
+                <div class="flex justify-between font-semibold">
+                  <span>4. Mensajes positivos y cuidado</span>
+                  <span id="valDim4" class="text-ghibli font-bold">5 / 5</span>
+                </div>
+                <input type="range" id="dim4" min="0" max="5" value="5" class="w-full accent-ghibli" />
+              </div>
+
+              <div class="p-3 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1.5">
+                <div class="flex justify-between font-semibold">
+                  <span>5. Impacto ambiental / ecosocial</span>
+                  <span id="valDim5" class="text-ghibli font-bold">4 / 5</span>
+                </div>
+                <input type="range" id="dim5" min="0" max="5" value="4" class="w-full accent-ghibli" />
+              </div>
+
+              <div class="p-3 rounded-xl bg-ghibli-light/70 border border-ghibli/30 space-y-1.5">
+                <div class="flex justify-between font-semibold text-ghibli-dark">
+                  <span>6. Pertinencia CC. SS. (≥2 subbloques)</span>
+                  <span id="valDim6" class="text-ghibli font-bold">4 / 5</span>
+                </div>
+                <input type="range" id="dim6" min="0" max="5" value="4" class="w-full accent-ghibli" />
+              </div>
+            </div>
+          </div>
+
+          <div id="rubricResultBox" class="lg:col-span-5 rounded-2xl border border-ghibli/30 bg-ghibli-light/60 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-ghibli">Dictamen Pedagógico</span>
+              <span id="rubricTotalBadge" class="text-xl font-bold text-ghibli">26 / 30 pts</span>
+            </div>
+            <h4 id="rubricVerdictTitle" class="font-serif font-bold text-lg text-ink">Recomendada para 1.º o 2.º Ciclo (6–10 años)</h4>
+            <p id="rubricVerdictDesc" class="text-xs text-inkmuted leading-relaxed">
+              Supera el filtro de protección de menores y acredita alta densidad en Ciencias Sociales más allá del eje estrictamente ecológico.
+            </p>
+            <div class="pt-2 border-t border-ghibli/20 text-[11px] text-inkmuted space-y-1">
+              <div><strong>Escala orientativa (30 pts):</strong></div>
+              <div>· 27–30 pts: Óptima para 1.º–2.º ciclo (alta claridad narrativa y cuidado).</div>
+              <div>· 23–26 pts: Idónea para 2.º–3.º ciclo (requiere andamiaje de fuentes).</div>
+              <div>· 19–22 pts: Solo 3.º ciclo con mediación cultural y visionado fragmentado.</div>
+              <div>· ≤18 pts o filtro ICAA +12: No apta para visionado íntegro en Primaria.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="metodologia" class="space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-ghibli">Bloque 4 · Arquitectura didáctica en el aula</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Situaciones de Aprendizaje Basadas en el Cine (ABC)</h2>
+        <p class="text-sm sm:text-base text-inkmuted leading-relaxed">
+          Para erradicar el consumo pasivo del largometraje, el informe articula una secuencia de cuatro fases que fusiona el ciclo de empatía histórica de Endacott y Brooks (2013), el modelo de cuatro sesiones de la Universidad de Chile y las rutinas de pensamiento visible del <em>Project Zero</em> de Harvard. Explore cada fase y consulte los tres diseños curriculares listos para aplicar en 1.º, 2.º y 3.º ciclo.
+        </p>
+      </div>
+
+      <div class="bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-5">
+        <h3 class="font-serif font-bold text-lg text-ink">Secuencia operativa en 4 fases (Haga clic en cada fase para desplegar protocolos)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button type="button" data-phase="1" class="phase-btn text-left p-4 rounded-xl border border-ghibli bg-ghibli text-white transition">
+            <div class="text-xs font-bold uppercase opacity-85">Fase 1 · Antes</div>
+            <div class="font-serif font-bold text-base mt-1">Preparación y Contextualización</div>
+            <div class="text-xs mt-1.5 opacity-90">Pre-visionado docente, pregunta-reto social y mediación cultural.</div>
+          </button>
+          <button type="button" data-phase="2" class="phase-btn text-left p-4 rounded-xl border border-borderwarm bg-stonewarm/70 text-ink hover:border-ghibli transition">
+            <div class="text-xs font-bold uppercase text-ghibli">Fase 2 · Durante</div>
+            <div class="font-serif font-bold text-base mt-1">Visionado Activo Fragmentado</div>
+            <div class="text-xs text-inkmuted mt-1.5">Bloques de 20–30 min, pausas <em>ma</em> y lectura audiovisual BFI.</div>
+          </button>
+          <button type="button" data-phase="3" class="phase-btn text-left p-4 rounded-xl border border-borderwarm bg-stonewarm/70 text-ink hover:border-ghibli transition">
+            <div class="text-xs font-bold uppercase text-ghibli">Fase 3 · Profundización</div>
+            <div class="font-serif font-bold text-base mt-1">Fuentes Reales y Rutinas Zero</div>
+            <div class="text-xs text-inkmuted mt-1.5">Contraste documental y rutinas de toma de perspectiva.</div>
+          </button>
+          <button type="button" data-phase="4" class="phase-btn text-left p-4 rounded-xl border border-borderwarm bg-stonewarm/70 text-ink hover:border-ghibli transition">
+            <div class="text-xs font-bold uppercase text-ghibli">Fase 4 · Cierre</div>
+            <div class="font-serif font-bold text-base mt-1">Transferencia y Metacognición</div>
+            <div class="text-xs text-inkmuted mt-1.5">Producto ciudadano comunitario y prevención de ecoansiedad.</div>
+          </button>
+        </div>
+
+        <div id="phaseDetailBox" class="p-5 rounded-xl bg-stonewarm/50 border border-borderwarm space-y-3"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-skycalm bg-skycalm-light px-2.5 py-1 rounded-full">
+            <span>🗣️</span> Rutinas de Pensamiento Visible (Project Zero)
+          </div>
+          <h3 class="font-serif font-bold text-lg text-ink">Herramientas estructuradas de descentración</h3>
+          <div class="space-y-3 text-xs">
+            <div class="p-4 rounded-xl bg-skycalm-light/60 border border-skycalm/25 space-y-2">
+              <div class="font-bold text-sm text-skycalm">1. Círculo de Puntos de Vista (20–25 min)</div>
+              <p class="text-inkmuted">Cada equipo asume un actor implicado en el conflicto del filme y responde a seis preguntas guía para evitar reducir la trama a dos bandos simples:</p>
+              <ol class="list-decimal pl-4 space-y-1 text-ink font-medium">
+                <li>¿Desde qué persona o actor observo la situación?</li>
+                <li>¿Qué piensa sobre lo que está ocurriendo?</li>
+                <li>¿Qué siente en este momento?</li>
+                <li>¿Qué necesita o desea realmente?</li>
+                <li>¿Qué teme o le preocupa perder?</li>
+                <li>¿Qué nueva pregunta surge desde su punto de vista?</li>
+              </ol>
+            </div>
+            <div class="p-4 rounded-xl bg-ghibli-light/60 border border-ghibli/25 space-y-1.5">
+              <div class="font-bold text-sm text-ghibli">2. Ponte en su lugar / Pensar en la Otra Cara (15–20 min)</div>
+              <p class="text-inkmuted">Tras formular su postura inicial ante un dilema controvertido, el alumnado analiza los argumentos, evidencias y emociones (miedo, desigualdad, trauma previo) de quien sostiene la postura opuesta para buscar soluciones equilibradas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif font-bold text-lg text-ink">Tres modelos de Situaciones de Aprendizaje (LOMLOE)</h3>
+              <p class="text-xs text-inkmuted">Seleccione un curso para visualizar la concreción curricular completa.</p>
+            </div>
+            <div class="inline-flex rounded-xl border border-borderwarm p-1 bg-stonewarm text-xs">
+              <button type="button" data-sda="sda1" class="sda-btn px-3 py-1.5 rounded-lg font-semibold tab-active transition">2.º Primaria</button>
+              <button type="button" data-sda="sda2" class="sda-btn px-3 py-1.5 rounded-lg font-semibold text-inkmuted hover:text-ink transition">4.º Primaria</button>
+              <button type="button" data-sda="sda3" class="sda-btn px-3 py-1.5 rounded-lg font-semibold text-inkmuted hover:text-ink transition">6.º Primaria</button>
+            </div>
+          </div>
+
+          <div id="sdaContentBox" class="space-y-3 text-xs sm:text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="evaluacion" class="space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-ghibli">Bloque 5 · Evaluación formativa y rigor psicométrico</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Rúbrica de progresión empática e instrumentos validados</h2>
+        <p class="text-sm sm:text-base text-inkmuted leading-relaxed">
+          Para superar evaluaciones centradas únicamente en el disfrute o la comprensión literal del argumento, el informe propone triangular una rúbrica formativa de cuatro niveles (inspirada en Ashby y Lee y Endacott y Brooks) con escalas psicométricas validadas cuando se desarrollen proyectos de investigación-acción escolar.
+        </p>
+      </div>
+
+      <div class="bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif font-bold text-lg text-ink">Rúbrica de progresión de empatía social e histórica en evidencias de aula</h3>
+            <p class="text-xs text-inkmuted">Valora diarios de visionado, cartas en primera persona, debates y productos finales. En 1.º ciclo se aplica sobre registros orales y <em>tickets</em> de salida con emojis.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-rubric-level="all" class="rlevel-btn px-3 py-1.5 rounded-full border border-borderwarm tab-active transition">Ver 4 niveles</button>
+            <button type="button" data-rubric-level="1" class="rlevel-btn px-3 py-1.5 rounded-full border border-borderwarm bg-stonewarm text-inkmuted transition">Nivel 1 · Divi</button>
+            <button type="button" data-rubric-level="2" class="rlevel-btn px-3 py-1.5 rounded-full border border-borderwarm bg-stonewarm text-inkmuted transition">Nivel 2 · Estereotipado</button>
+            <button type="button" data-rubric-level="3" class="rlevel-btn px-3 py-1.5 rounded-full border border-borderwarm bg-stonewarm text-inkmuted transition">Nivel 3 · Cotidiana</button>
+            <button type="button" data-rubric-level="4" class="rlevel-btn px-3 py-1.5 rounded-full border border-borderwarm bg-stonewarm text-inkmuted transition">Nivel 4 · Contextual</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-borderwarm bg-stonewarm/70 text-ink font-semibold">
+                <th class="p-3">Nivel de logro</th>
+                <th class="p-3">Contextualización social / histórica</th>
+                <th class="p-3">Toma de perspectiva (Selman / Ashby)</th>
+                <th class="p-3">Conexión afectiva regulada</th>
+                <th class="p-3">Lectura y uso audiovisual (BFI)</th>
+              </tr>
+            </thead>
+            <tbody id="progressionRubricBody" class="divide-y divide-borderwarm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-serif font-bold text-lg text-ink">Fiabilidad documentada (&alpha; de Cronbach)</h3>
+            <p class="text-xs text-inkmuted leading-relaxed">
+              Comparativa de consistencia interna máxima reportada en el informe para las escalas psicométricas aplicables en Primaria. El <strong>TECA</strong> destaca como opción más sólida validada originalmente en español desde los 10 años.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="chartPsychometrics"></canvas>
+          </div>
+          <div class="text-xs text-inkmuted bg-stonewarm/70 p-3 rounded-xl border border-borderwarm">
+            <strong>Nota metodológica:</strong> Para 1.º–3.º de Primaria (6–10 años), el <strong>RTT de Flavell</strong> permite diagnosticar niveles 1–3 de Selman sin barrera lectoescritora mediante 7 tarjetas ilustradas.
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <h3 class="font-serif font-bold text-lg text-ink">Ficha técnica de instrumentos para investigación-acción</h3>
+          <div id="psychometricCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="implementacion" class="space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-ghibli">Bloque 6 · Accesibilidad, propiedad intelectual y sostenibilidad</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Implementación responsable: DUA, legalidad escolar y hoja de ruta</h2>
+        <p class="text-sm sm:text-base text-inkmuted leading-relaxed">
+          Consolidar el Aprendizaje Basado en el Cine en un centro educativo requiere eliminar barreras de acceso (DUA), respetar estrictamente la Ley de Propiedad Intelectual española y articular una formación permanente del profesorado. Utilice el verificador legal interactivo para comprobar la cobertura de cada modalidad de proyección en su centro.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ghibli bg-ghibli-light px-2.5 py-1 rounded-full">
+            <span>♿</span> Diseño Universal para el Aprendizaje (DUA)
+          </div>
+          <h3 class="font-serif font-bold text-lg text-ink">Medidas de accesibilidad y cuidado emocional</h3>
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1">
+              <div class="font-bold text-ink">1. Accesibilidad perceptiva y lingüística</div>
+              <p class="text-inkmuted">Subtítulos activos (discapacidad auditiva, TEL o incorporación tardía), audiodescripción en escenas silenciosas, mapas visuales de personajes ante nombres japoneses y revisionado pausado.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1">
+              <div class="font-bold text-ink">2. Diversificación de formas de expresión</div>
+              <p class="text-inkmuted">Sustituir la dependencia exclusiva de redacciones extensas por paneles de emojis (7 emociones), grabaciones orales, dramatizaciones y guiones gráficos ilustrados.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1">
+              <div class="font-bold text-ink">3. Apoyo a la neurodiversidad (TEA) y familias</div>
+              <p class="text-inkmuted">Anticipación visual de escenas intensas, apoyo pictográfico emocional, lectura guiada de rostros en las pausas tranquilas de <em>ma</em> y comunicación previa a familias ante temas sensibles (duelo, guerra o crisis ecológica).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-2.5 py-1 rounded-full">
+            <span>⚖️</span> Seguridad Jurídica · Propiedad Intelectual (España)
+          </div>
+          <h3 class="font-serif font-bold text-lg text-ink">Asistente de cumplimiento legal en centros educativos</h3>
+          <p class="text-xs text-inkmuted">
+            Según CEDRO, muchos centros incurren en «infracción inconsciente» al creer que la finalidad docente autoriza proyectar películas enteras. Seleccione un escenario de uso:
+          </p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button type="button" data-legal="fragmentos" class="legal-btn p-2.5 rounded-xl border border-ghibli bg-ghibli text-white font-semibold text-left transition">1. Pequeños fragmentos en aula</button>
+            <button type="button" data-legal="completa" class="legal-btn p-2.5 rounded-xl border border-borderwarm bg-stonewarm text-ink font-semibold text-left transition">2. Película completa (DVD/Archivo)</button>
+            <button type="button" data-legal="plataforma" class="legal-btn p-2.5 rounded-xl border border-borderwarm bg-stonewarm text-ink font-semibold text-left transition">3. Plataformas escolares (Aulafilm)</button>
+            <button type="button" data-legal="redes" class="legal-btn p-2.5 rounded-xl border border-borderwarm bg-stonewarm text-ink font-semibold text-left transition">4. Difusión en web o redes</button>
+          </div>
+          <div id="legalDetailBox" class="p-4 rounded-xl bg-ghibli-light/60 border border-ghibli/25 text-xs space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="bg-paper border border-borderwarm rounded-2xl p-5 sm:p-6 space-y-4">
+        <h3 class="font-serif font-bold text-lg text-ink">Hoja de ruta institucional: 4 líneas estratégicas</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded bg-ghibli text-white font-bold">Eje 1</span>
+            <h4 class="font-bold text-sm text-ink">Formación docente en análisis crítico</h4>
+            <p class="text-inkmuted">Seminarios interdisciplinares (Didáctica de CC. SS. + Educación Artística) centrados en lectura crítica audiovisual, dimensión donde solo el 31,7 % se siente competente.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded bg-ghibli text-white font-bold">Eje 2</span>
+            <h4 class="font-bold text-sm text-ink">Itinerario vertical de centro</h4>
+            <p class="text-inkmuted">Coordinar una película o bloque de secuencias por ciclo en la concreción curricular, con cobertura legal (Aulafilm o licencia EGEDA–MPLC) y protocolo DUA.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded bg-ghibli text-white font-bold">Eje 3</span>
+            <h4 class="font-bold text-sm text-ink">Validación empírica y psicométrica</h4>
+            <p class="text-inkmuted">Superar las intervenciones breves de centro único mediante estudios multicéntricos trimestrales, validando la rúbrica de 6 dimensiones y triangulando con TECA/EDI.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded bg-ghibli text-white font-bold">Eje 4</span>
+            <h4 class="font-bold text-sm text-ink">Redes abiertas con fuentes locales</h4>
+            <p class="text-inkmuted">Crear bancos colaborativos de Situaciones de Aprendizaje que vinculen cada filme de Ghibli con archivos, planos e historia oral del municipio del colegio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-borderwarm bg-stonewarm/60 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-inkmuted">
+      <div>
+        <strong class="text-ink">Studio Ghibli y Empatía en Ciencias Sociales · Educación Primaria</strong>
+        <p class="mt-0.5">Síntesis interactiva fundamentada en el Real Decreto 157/2022 (LOMLOE), marcos BFI/UNESCO y literatura empírica en Didáctica de las Ciencias Sociales.</p>
+      </div>
+      <a href="#inicio" class="px-3.5 py-2 rounded-lg bg-paper border border-borderwarm text-ink font-semibold hover:border-ghibli transition">↑ Volver arriba</a>
+    </div>
+  </footer>
+
+  <script>
+    const studiesData = [
+      {
+        category: 'primaria',
+        study: 'García Gómez, Bruno e Iborra Cuéllar (2025) · U. de Alcalá (Pulso)',
+        sample: 'Mixto convergente (4 semanas) en un CEIP de Madrid; 120 escolares (1.º–6.º; 117 respuestas) y 9 docentes.',
+        findings: 'Valoración media 4,22/5; 100 % recomendación docente; mejora percibida en compromiso, pensamiento crítico, empatía y debates.',
+        gap: 'Centro único; intervención breve (4 semanas); caída significativa en 5.º (mediana 3); rúbrica sin validación psicométrica; retos de adecuación (5/9) y tiempo (3/9).'
+      },
+      {
+        category: 'docentes',
+        study: 'Sánchez Domínguez (2020; cap. 2021) · U. de Córdoba (Nodos)',
+        sample: 'Propuesta en 2 fases en Didáctica de CC. SS. (2019–2020); 57 estudiantes de Grado en Primaria con Pompoko (1994).',
+        findings: 'Clara identificación de contenidos de educación ambiental, ecologismo y sostenibilidad.',
+        gap: 'Sesgo ecologista: escaso reconocimiento de otros contenidos evidentes de CC. SS.; película relegada a actividad secundaria en las UDs.'
+      },
+      {
+        category: 'docentes',
+        study: 'Huerta y Monleón Oliva (2021) · U. de València (Pulso)',
+        sample: 'Estudio de caso cualitativo con estudiantes del Grado en Maestro en Educación Primaria (Disney vs. Studio Ghibli).',
+        findings: 'Reafirma el valor educativo del cine de animación para abordar la migración y la cultura visual.',
+        gap: 'Escasa formación docente inicial y desconocimiento generalizado de la didáctica del audiovisual.'
+      },
+      {
+        category: 'docentes',
+        study: 'Díaz Herrero y Gértrudix Barrio (2021) · Contratexto',
+        sample: 'Revisión sistemática de literatura (20 años, español e inglés) sobre Aprendizaje Basado en el Cine (ABC).',
+        findings: 'El cine transfiere conocimientos de la realidad social y facilita aprendizaje experiencial por identificación.',
+        gap: 'Falta evidencia del ABC como método consolidado y de correlación causal con rendimiento o empatía; uso pasivo como «pretexto».'
+      },
+      {
+        category: 'docentes',
+        study: 'Alfabetización fílmica de futuros docentes en España (2022) · Education Sciences',
+        sample: 'Encuesta a estudiantes universitarios de Magisterio en España sobre competencia técnica y análisis audiovisual.',
+        findings: 'La formación externa eleva la valoración del cine para transmitir contenidos y la predisposición a aplicarlo.',
+        gap: 'Solo 31,7 % se percibe plenamente competente con su dispositivo de creación; mayores dificultades en análisis crítico.'
+      },
+      {
+        category: 'primaria',
+        study: 'Laboratorio de Vinculación con el Medio, U. de Chile (2026)',
+        sample: 'Intervención escolar en 4 sesiones (Escuela Básica Hernán Merino Correa, San Bernardo) sobre posguerra japonesa.',
+        findings: 'Alto interés reflexivo con La tumba de las luciérnagas, Porco Rosso y El viento se levanta; solicitud de réplica.',
+        gap: 'Sin informe de edad exacta, sin medición psicométrica de empatía y sin protocolo de contención ante trauma bélico.'
+      }
+    ];
+
+    const cycleData = {
+      c1: {
+        title: 'Primer Ciclo (1.º–2.º Primaria · 6–8 años)',
+        badge: 'Selman Niveles 1–2 · Ecofilia (Sobel)',
+        psico: 'Transición desde el egocentrismo (Nivel 1) hacia el reconocimiento inicial de perspectivas ajenas aún mezcladas con la propia (Nivel 2). Empatía ligada a indicios inmediatos (Hoffman). Fase de «empatía y alianza con el mundo animal y natural» (4–7 años, Sobel): construir vínculo afectivo (ecofilia) antes de introducir crisis ecológicas.',
+        saberes: 'Bloque C (Sociedades y territorios): entorno próximo, ciclo vital, fuentes orales y biografía familiar, diversidad familiar, corresponsabilidad, resolución dialogada de conflictos, paisajes naturales/humanizados y prevención del maltrato animal.',
+        sinergia: 'Educación Artística (CE1–CE2: descubrimiento cultural) y Acción Tutorial (respeto mutuo, cooperación e igualdad). Película eje: Mi vecino Totoro.',
+        scores: [40, 75, 30, 45, 50]
+      },
+      c2: {
+        title: 'Segundo Ciclo (3.º–4.º Primaria · 8–10 años)',
+        badge: 'Consolidación perspectiva · Exploración del paisaje',
+        psico: 'Aceleración de la toma de perspectiva entre los 6 y 8 años y consolidación hacia los 10 años; crecimiento significativo de la empatía afectiva. Fase de «exploración del paisaje cercano» (8–11 años, Sobel): descubrir relaciones internas entre comunidad y territorio.',
+        saberes: 'Bloque C (Sociedades y territorios): representación del espacio y mapas, retos demográficos, desigualdad social y acceso a recursos, costumbres etnoculturales, cohesión social, cultura de paz y ciudad como espacio de convivencia.',
+        sinergia: 'Educación Artística (lectura de lenguajes visuales/sonoros) y Matemáticas (planos, escalas y gráficos básicos). Películas eje: Nicky, la aprendiz de bruja y Ponyo.',
+        scores: [70, 88, 60, 72, 72]
+      },
+      c3: {
+        title: 'Tercer Ciclo (5.º–6.º Primaria · 10–12 años)',
+        badge: 'Selman Nivel 3 · Empatía histórica contextual',
+        psico: 'Toma de perspectiva mutua en tercera persona (Selman Nivel 3): capacidad para coordinar simultáneamente múltiples puntos de vista y generalizar la preocupación empática más allá del «aquí y ahora» (Hoffman). Preparación para la acción social constructiva sin caer en ecoansiedad.',
+        saberes: 'Bloque C (Sociedades y territorios): migraciones y diversidad cultural, contraste urbano-rural, crítica de estereotipos de género, fuentes históricas, papel de la mujer en la historia, memoria democrática, derechos de la infancia y conflictos de intereses.',
+        sinergia: 'Educación en Valores Cívicos y Éticos (CE4: empatía con el entorno; CE3: problemas ecosociales; explotación laboral e infantil) y Educación Artística (CE4). Películas eje: El viaje de Chihiro, El castillo ambulante y Pompoko.',
+        scores: [95, 92, 90, 95, 94]
+      }
+    };
+
+    const filmsData = [
+      {
+        title: 'Mi vecino Totoro',
+        meta: 'Hayao Miyazaki (1988) · 86 min',
+        cycles: ['c1'],
+        cycleLabel: '1.º Ciclo (6–8 años)',
+        ageBadge: 'Apta todos los públicos (Guía Aulafilm 8–12 / 6–14)',
+        statusColor: 'ghibli',
+        axes: 'Relaciones familiares y vecinales, paisajes rurales, patrimonio folclórico y cuidado del entorno.',
+        empathy: 'Empatía familiar ante cambios o enfermedad, gestión de miedos mediante imaginación y ecofilia.',
+        caution: 'Acompañar emocionalmente si hay vivencias recientes de angustia familiar o duelo en el aula.'
+      },
+      {
+        title: 'Ponyo en el acantilado',
+        meta: 'Hayao Miyazaki (2008)',
+        cycles: ['c1', 'c2'],
+        cycleLabel: '1.º y 2.º Ciclo (6–9 años)',
+        ageBadge: 'Apta todos los públicos (uso validado en Primaria)',
+        statusColor: 'ghibli',
+        axes: 'Relación sociedad-naturaleza en escenarios ficticios con trazas reales, convivencia y educación visual.',
+        empathy: 'Amistad no sexista entre iguales, asombro ante la naturaleza y sensibilidad ética y ambiental.',
+        caution: 'Encuadrar su dimensión fabulística en 1.º ciclo para evitar miedos ante fenómenos naturales extremos.'
+      },
+      {
+        title: 'Nicky, la aprendiz de bruja',
+        meta: 'Hayao Miyazaki (1989)',
+        cycles: ['c2'],
+        cycleLabel: '2.º Ciclo (8–10 años)',
+        ageBadge: 'Apta (empleada en piloto de Madrid)',
+        statusColor: 'ghibli',
+        axes: 'Igualdad de género, subversión de roles tradicionales, oficios y vida urbana en comunidad.',
+        empathy: 'Coeducación, empatía hacia el proceso de autonomía personal y valoración del apoyo comunitario.',
+        caution: 'Aprovechar sus pausas contemplativas (ma) para inferir estados de ánimo sin diálogo explícito.'
+      },
+      {
+        title: 'Arrietty y el mundo de los diminutos',
+        meta: 'Hiromasa Yonebayashi / Guion Miyazaki (2010)',
+        cycles: ['c2'],
+        cycleLabel: '2.º Ciclo (8–10 años)',
+        ageBadge: 'Apta todos los públicos (repertorios escolares)',
+        statusColor: 'ghibli',
+        axes: 'Convivencia con grupos minoritarios, noción de desplazamiento y acceso desigual a recursos.',
+        empathy: 'Reconocimiento de la alteridad y superación del prejuicio hacia quien es percibido como diferente.',
+        caution: 'Reforzar con rutinas de toma de perspectiva y fuentes locales al contar con menos guías publicadas.'
+      },
+      {
+        title: 'El viaje de Chihiro',
+        meta: 'Hayao Miyazaki (2001) · 125–129 min',
+        cycles: ['c3'],
+        cycleLabel: '3.º Ciclo (10–12 años)',
+        ageBadge: 'Apta todos los públicos (aviso escenas intensas <8 años)',
+        statusColor: 'ghibli',
+        axes: 'Migración y cuestión laboral, pérdida del nombre e identidad, respeto intercultural y ética del consumo.',
+        empathy: 'Amistad igualitaria (Chihiro y Haku), empatía hacia el vulnerable y resiliencia ante la adversidad.',
+        caution: 'Requiere visionado fragmentado en 3–4 bloques (>2 h) y contextualización cultural sin exotismo.'
+      },
+      {
+        title: 'El castillo ambulante',
+        meta: 'Hayao Miyazaki (2004) · 124 min',
+        cycles: ['c3'],
+        cycleLabel: '3.º Ciclo (10–12 años)',
+        ageBadge: 'Calificación oficial: No recomendada <7 años',
+        statusColor: 'ghibli',
+        axes: 'Conflicto bélico, cultura de paz y no violencia, impacto de la guerra sobre comunidades y entorno.',
+        empathy: 'Empatía en escenarios de guerra, sensibilización ética y rechazo crítico de la violencia.',
+        caution: 'Acompañar con mapa visual de personajes y contextualización sobre el mensaje antibélico de Ghibli.'
+      },
+      {
+        title: 'Pompoko',
+        meta: 'Isao Takahata (1994)',
+        cycles: ['c3'],
+        cycleLabel: '3.º Ciclo (10–12 años)',
+        ageBadge: 'Recomendada 3.º ciclo con alta mediación cultural',
+        statusColor: 'skycalm',
+        axes: 'Transformación del territorio, ecologismo y sostenibilidad, identidad cultural y folclore.',
+        empathy: 'Empatía ante el desplazamiento de comunidades y análisis complejo de conflictos de intereses.',
+        caution: 'Explicar previamente el folclore japonés del tanuki (grabados ukiyo-e) y evitar el sesgo solo ecologista.'
+      },
+      {
+        title: 'La princesa Mononoke',
+        meta: 'Hayao Miyazaki (1997)',
+        cycles: ['cautela'],
+        cycleLabel: 'Frontera +12 · Solo fragmentos en 6.º o ESO',
+        ageBadge: 'ICAA: No recomendada menores de 12 años',
+        statusColor: 'terracotta',
+        axes: 'Ética ambiental, conflicto bélico y choque entre intereses humanos y preservación ecológica.',
+        empathy: 'Superación del maniqueísmo al analizar conflictos complejos sin villanos puros.',
+        caution: 'Evitar visionado íntegro en Primaria por calificación ICAA +12; usar solo secuencias breves autorizadas.'
+      },
+      {
+        title: 'La tumba de las luciérnagas',
+        meta: 'Isao Takahata (1988) · 89 min',
+        cycles: ['cautela'],
+        cycleLabel: 'Excluida en Primaria · Reservar para ESO',
+        ageBadge: 'No recomendada menores de 12 años',
+        statusColor: 'terracotta',
+        axes: 'Posguerra japonesa, vulnerabilidad, duelo y consecuencias devastadoras de la guerra sobre la infancia.',
+        empathy: 'Empatía histórica y reconocimiento de las víctimas de la violencia bélica.',
+        caution: 'Alto riesgo de estrés empático traumático en <12 años; en Primaria sustituir por El castillo ambulante.'
+      }
+    ];
+
+    const phasesData = {
+      1: {
+        title: 'Fase 1: Preparación docente, pre-visionado y contextualización',
+        subtitle: 'Corresponde a la fase de Introducción de Endacott y Brooks (2013)',
+        points: [
+          'Pre-visionado riguroso del docente con objetivos, saberes básicos del RD 157/2022 y ficha de análisis para detectar sesgos culturales y seleccionar secuencias clave (Sánchez Domínguez, 2020).',
+          'Formulación de una pregunta-reto social abierta vinculada al bloque Sociedades y territorios.',
+          'Activación de conocimientos previos, ubicación geográfica o histórica mediante mapas y fotografías reales, y mediación cultural sobre folclore o normas japonesas para evitar el orientalismo.'
+        ]
+      },
+      2: {
+        title: 'Fase 2: Visionado activo fragmentado y lectura del lenguaje audiovisual',
+        subtitle: 'Dimensiones Cultural y Crítica del British Film Institute (BFI)',
+        points: [
+          'División del largometraje en bloques de 20 a 30 minutos (o trabajo con secuencias nucleares bajo el art. 32 TRLPI) para impedir el consumo pasivo.',
+          'Detención estratégica en las pausas contemplativas (ma) o ante dilemas morales clave para registrar emociones en un diario de visionado.',
+          'Análisis guiado del lenguaje fílmico: ¿cómo comunican la emoción del personaje el silencio, el encuadre, la paleta de color o la música?'
+        ]
+      },
+      3: {
+        title: 'Fase 3: Indagación dialógica, contraste con fuentes y rutinas de perspectiva',
+        subtitle: 'Neutralización del presentismo y la interferencia emocional',
+        points: [
+          'Triangulación de la ficción animada con fuentes reales adaptadas al ciclo: historia oral familiar, planos históricos del municipio, datos demográficos sencillos o testimonios documentales.',
+          'Desarrollo de tertulia dialógica o debate cooperativo aplicando las rutinas Círculo de Puntos de Vista y Pensar en la Otra Cara (Project Zero).'
+        ]
+      },
+      4: {
+        title: 'Fase 4: Transferencia ciudadana, creación expresiva y metacognición',
+        subtitle: 'Fases de Demostración y Reflexión + Dimensión Creativa (BFI)',
+        points: [
+          'Elaboración de un producto final transferible a la comunidad escolar o local (cartas en primera persona, mapas afectivos del barrio, campañas de acogida o storyboards alternativos).',
+          'Canalización de la preocupación ecosocial o ética hacia la agencia constructiva en el entorno próximo para prevenir la parálisis de la ecoansiedad (Sobel).',
+          'Cierre metacognitivo sobre cómo evolucionó el juicio inicial tras contrastar fuentes y escuchar otras perspectivas.'
+        ]
+      }
+    };
+
+    const sdaData = {
+      sda1: {
+        titulo: 'Quién cuida a quién: redes familiares y vecinales con Totoro',
+        curso: '1.º Ciclo · 2.º de Educación Primaria (7–8 años)',
+        recurso: 'Mi vecino Totoro (3 bloques fragmentados de 25–30 min; apoyo en guía Aulafilm).',
+        curriculo: 'CMNSC CE5, CE8, CE9 · Sociedades en el tiempo (fuentes orales, biografía familiar y relaciones intergeneracionales) y Alfabetización cívica (diversidad familiar, corresponsabilidad vecinal y paisajes).',
+        dinamica: 'Pausa contemplativa (ma) para identificar miedos y cuidados + entrevistas orales breves a familiares/vecinos sobre cómo se ayudan ante dificultades + Círculo de Puntos de Vista simplificado.',
+        producto: 'Mural «Red de cuidados del colegio» y guía ilustrada de bienvenida para alumnado nuevo con apoyo pictográfico.',
+        evaluacion: 'Ticket de salida con 7 emojis, observación del diálogo oral y lista de cotejo de corresponsabilidad.'
+      },
+      sda2: {
+        titulo: 'Aprender a convivir: autonomía, igualdad y espacios comunes con Nicky y Ponyo',
+        curso: '2.º Ciclo · 4.º de Educación Primaria (9–10 años)',
+        recurso: 'Nicky, la aprendiz de bruja o secuencias seleccionadas de Ponyo en el acantilado.',
+        curriculo: 'CMNSC CE6, CE8, CE9 · Retos del mundo actual (mapas, espacios y acceso a recursos) y Alfabetización cívica (ciudad como espacio de convivencia, igualdad de género, diversidad etnocultural y cultura de paz).',
+        dinamica: 'Comparación de los espacios cotidianos del filme con el plano del barrio escolar + rutina Pensar en la Otra Cara sobre estereotipos de género y acogida + debate sobre oficios en el entorno.',
+        producto: 'Mapa participativo de «Espacios amables del barrio» y decálogo de convivencia igualitaria compartido con otros cursos.',
+        evaluacion: 'Diario de visionado ilustrado, rúbrica de toma de perspectiva (niveles 1–3) y autoevaluación de equipo.'
+      },
+      sda3: {
+        titulo: 'Fronteras, trabajo y territorio: otras miradas desde Chihiro y Pompoko',
+        curso: '3.º Ciclo · 6.º de Educación Primaria (11–12 años)',
+        recurso: 'El viaje de Chihiro (4 bloques fragmentados) y/o secuencias seleccionadas de Pompoko.',
+        curriculo: 'CMNSC CE6, CE7, CE8, CE9 + EVCE CE3 y CE4 · Retos del mundo actual (migraciones, contraste urbano-rural, crítica de estereotipos) y Sociedades en el tiempo (fuentes históricas, conflictos de intereses, explotación laboral e infantil).',
+        dinamica: 'Triangulación con fotografías históricas del crecimiento urbano local o testimonios reales sobre migración y trabajo + Círculo de Puntos de Vista completo (Chihiro/Sen, Yubaba, Haku y padres; o tanukis y transformación urbana) + debate estructurado.',
+        producto: 'Exposición o pódcast escolar «Otras miradas» (cartas en primera persona, storyboard alternativo y propuestas de mejora comunitaria).',
+        evaluacion: 'Rúbrica de empatía contextualizada (4 niveles), coevaluación y, en investigación-acción, pre/post con TECA o EmQue-CA.'
+      }
+    };
+
+    const progressionRows = [
+      {
+        level: 1,
+        name: 'Nivel 1 · Inicial (Otro/Pasado «divi»)',
+        context: 'Ignora el contexto del filme y de las fuentes; juzga conductas de otras épocas o culturas como irracionales.',
+        perspective: 'Perspectiva egocéntrica única; se limita a relatar hechos literales del argumento.',
+        affect: 'Implicación afectiva ausente, puramente lúdica o de rechazo estereotipado.',
+        bfi: 'Concibe la película como entretenimiento transparente sin reparar en recursos expresivos.'
+      },
+      {
+        level: 2,
+        name: 'Nivel 2 · Estereotipado',
+        context: 'Explica el conflicto mediante etiquetas dicotómicas genéricas («buenos y malos», clichés culturales).',
+        perspective: 'Atribuye motivaciones convencionales o estereotipos de rol (género, edad, origen) sin matices.',
+        affect: 'Simpatía parcial limitada a un único protagonista; incapacidad para comprender a otros actores.',
+        bfi: 'Identifica recursos aislados (música triste o alegre) sin vincularlos al sentido social.'
+      },
+      {
+        level: 3,
+        name: 'Nivel 3 · Empatía cotidiana (presentista)',
+        context: 'Reconoce la dimensión humana del conflicto, pero interpreta acciones solo desde valores del presente.',
+        perspective: 'Admite que el personaje piensa distinto, pero proyecta soluciones propias sin coordinar posturas.',
+        affect: 'Conexión emocional genuina, aunque vulnerable a interferencia emocional o estrés empático.',
+        bfi: 'Relaciona escenas clave o pausas silenciosas con los sentimientos de los personajes.'
+      },
+      {
+        level: 4,
+        name: 'Nivel 4 · Empatía contextualizada y crítica',
+        context: 'Explica dilemas integrando condiciones materiales, culturales e históricas apoyadas en fuentes reales.',
+        perspective: 'Coordina múltiples perspectivas en tercera persona (Selman Nivel 3) sin legitimar injusticias.',
+        affect: 'Alterna sintonía afectiva y distancia crítica; formula propuestas de cuidado transferibles al presente.',
+        bfi: 'Analiza cómo encuadres, pausas (ma), color y sonido construyen empatía y los aplica en su creación.'
+      }
+    ];
+
+    const psychometricList = [
+      {
+        name: 'TECA · Test de Empatía Cognitiva y Afectiva',
+        authors: 'López-Pérez, Fernández-Pinto y Abad (2008)',
+        age: 'Desde 10 años (5.º–6.º Primaria)',
+        alpha: 'α global = 0,86 (subescalas 0,70–0,78)',
+        desc: 'Creado y validado originalmente en español (33 ítems). Evalúa Adopción de perspectivas, Comprensión emocional, Estrés empático y Alegría empática. Opción más robusta para 3.º ciclo.'
+      },
+      {
+        name: 'IECA · Index of Empathy for Children and Adolescents',
+        authors: 'Bryant (1982) · Adapt. español Pérez-Delgado et al. (1999)',
+        age: 'Toda la Primaria (6–12 años)',
+        alpha: 'α = 0,64 a 0,72 en muestras españolas',
+        desc: '22 ítems que integran vertiente emocional y cognitiva. Útil como línea base general en 2.º–3.º ciclo, recomendando triangularlo con rúbricas de aula por su fiabilidad moderada.'
+      },
+      {
+        name: 'EmQue-CA · Empathy Questionnaire for Children & Adolescents',
+        authors: 'Overgaauw et al. (2017)',
+        age: '9–12 años (final 2.º ciclo y 3.º ciclo)',
+        alpha: 'α total = 0,75 (cognitiva 0,89; afectiva 0,65)',
+        desc: 'Incluye Empatía afectiva, Empatía cognitiva e Intención de consolar (disposición prosocial conductual correlacionada negativamente con conductas externalizantes).'
+      },
+      {
+        name: 'Escala EDI · Empatía e Identificación con Personajes',
+        authors: 'Igartua y Páez (1998)',
+        age: 'Adaptación léxica guiada para 5.º–6.º Primaria',
+        alpha: 'α original = 0,91 (validada en español)',
+        desc: 'Mide la variable mediadora fílmica (empatía emocional, cognitiva, absorción y atracción) para comprobar si el cambio actitudinal depende de la identificación con los protagonistas.'
+      },
+      {
+        name: 'RTT · Role-Taking Task (Tarea de Toma de Perspectiva)',
+        authors: 'Flavell (1968)',
+        age: '6–10 años (1.º y 2.º ciclo de Primaria)',
+        alpha: 'Puntuación directa (niveles 1–3 de Selman)',
+        desc: 'Tarea visual y oral con secuencia de 7 tarjetas ilustradas aplicable sin barrera lectoescritora. Idónea como diagnóstico rápido en 1.º–3.º Primaria.'
+      }
+    ];
+
+    const legalScenarios = {
+      fragmentos: {
+        status: '✅ Amparado sin autorización previa (Art. 32 TRLPI)',
+        badgeColor: 'text-ghibli',
+        conditions: 'Cobertura bajo el límite de ilustración de la enseñanza siempre que se cumplan acumulativamente: finalidad estrictamente educativa y no comercial, aula cerrada (solo alumnado matriculado), cita de autoría/fuente y respeto al test de los tres pasos.',
+        recommendation: 'Vía recomendada, ágil y sin coste para analizar secuencias clave en Ciencias Sociales (y única vía pertinente para extractos muy acotados de filmes frontera +12).'
+      },
+      completa: {
+        status: '⚠️ Excede el Art. 32 TRLPI · Requiere Licencia',
+        badgeColor: 'text-terracotta',
+        conditions: 'Según EGEDA y MPLC, adquirir un DVD doméstico o cuenta personal solo autoriza el visionado privado familiar; proyectar una película íntegra en aula o salón de actos exige licencia de comunicación pública aunque no se cobre entrada.',
+        recommendation: 'Tramitar la Licencia Educativa / Umbrella de EGEDA–MPLC (tarifada según tamaño del centro) o recurrir a plataformas escolares licenciadas.'
+      },
+      plataforma: {
+        status: '✅ Plena cobertura legal mediante plataforma escolar',
+        badgeColor: 'text-ghibli',
+        conditions: 'Los derechos de comunicación pública educativa están liquidados por la plataforma o programa institucional adherido mediante suscripción de centro o programa municipal/autonómico.',
+        recommendation: 'Aulafilm ofrece catálogo legal específico para aulas y salas de cine e incluye obras de Studio Ghibli (Mi vecino Totoro, El viaje de Chihiro) con guías didácticas.'
+      },
+      redes: {
+        status: '🚫 No amparado por el límite educativo (Art. 32 TRLPI)',
+        badgeColor: 'text-terracotta',
+        conditions: 'El límite docente se restringe al entorno cerrado del aula. Publicar en abierto en web o redes sociales grabaciones de clase, festivales o montajes con secuencias o música protegida infringe derechos de autor y expone la imagen de menores.',
+        recommendation: 'Restringir evidencias con material fílmico al aula virtual cerrada del centro y publicar en abierto solo creaciones 100 % originales del alumnado con permisos de imagen vigentes.'
+      }
+    };
+
+    function wrapLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(word => {
+        if ((current + ' ' + word).trim().length <= maxLen) {
+          current = (current + ' ' + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const commonTooltipOptions = {
+      callbacks: {
+        title: function(items) {
+          const label = items[0].label;
+          return Array.isArray(label) ? label.join(' ') : label;
+        }
+      }
+    };
+
+    let empiricalChartInstance = null;
+    function renderEmpiricalChart(mode) {
+      const ctx = document.getElementById('chartEmpirical').getContext('2d');
+      if (empiricalChartInstance) empiricalChartInstance.destroy();
+
+      const descEl = document.getElementById('chartEmpiricalDesc');
+      if (mode === 'madrid') {
+        descEl.textContent = 'Mediana de satisfacción estudiantil por curso (escala 1–5, N = 117 respuestas válidas) en el CEIP Tomé y Orgaz (García Gómez et al., 2025). Destaca la caída significativa en 5.º curso (mediana 3) frente a 1.º, 2.º y 4.º, lo que exige mayor densidad cognitiva en preadolescencia.';
+        empiricalChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['1.º Primaria', '2.º Primaria', '3.º Primaria', '4.º Primaria', '5.º Primaria', '6.º Primaria'].map(l => wrapLabel(l, 16)),
+            datasets: [{
+              label: 'Mediana satisfacción alumnado (1–5)',
+              data: [5.0, 5.0, 4.0, 4.5, 3.0, 4.0],
+              backgroundColor: ['#2E5A44', '#2E5A44', '#4A7C63', '#2E5A44', '#B85D3B', '#4A7C63'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, max: 5.5, title: { display: true, text: 'Puntuación (1 a 5)' } }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: commonTooltipOptions
+            }
+          }
+        });
+      } else {
+        descEl.textContent = 'Indicadores clave de implementación y formación docente extraídos de García Gómez et al. (2025, n = 9 docentes) y el estudio nacional sobre alfabetización fílmica en Magisterio (2022).';
+        empiricalChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: [
+              'Docentes que recomiendan ABC',
+              'Reto: adecuar filme a objetivos',
+              'Reto: gestión del tiempo en aula',
+              'Magisterio: competencia creación plena'
+            ].map(l => wrapLabel(l, 16)),
+            datasets: [{
+              label: 'Porcentaje (%)',
+              data: [100, 55.6, 33.3, 31.7],
+              backgroundColor: ['#2E5A44', '#B85D3B', '#3B627E', '#B85D3B'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { beginAtZero: true, max: 110, title: { display: true, text: 'Porcentaje (%)' } }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: commonTooltipOptions
+            }
+          }
+        });
+      }
+    }
+
+    let devChartInstance = null;
+    function renderDevChart(activeCycleKey) {
+      const ctx = document.getElementById('chartDevelopment').getContext('2d');
+      if (devChartInstance) devChartInstance.destroy();
+
+      const labels = [
+        'Toma perspectiva cognitiva',
+        'Empatía afectiva y ecofilia',
+        'Contextualización sin presentismo',
+        'Complejidad narrativa tolerable',
+        'Agencia cívica y ecosocial'
+      ].map(l => wrapLabel(l, 16));
+
+      const datasets = [
+        {
+          label: '1.º Ciclo (6–8 años)',
+          data: cycleData.c1.scores,
+          borderColor: activeCycleKey === 'c1' ? '#2E5A44' : 'rgba(46, 90, 68, 0.3)',
+          backgroundColor: activeCycleKey === 'c1' ? 'rgba(46, 90, 68, 0.22)' : 'rgba(46, 90, 68, 0.04)',
+          borderWidth: activeCycleKey === 'c1' ? 3 : 1.5
+        },
+        {
+          label: '2.º Ciclo (8–10 años)',
+          data: cycleData.c2.scores,
+          borderColor: activeCycleKey === 'c2' ? '#3B627E' : 'rgba(59, 98, 126, 0.3)',
+          backgroundColor: activeCycleKey === 'c2' ? 'rgba(59, 98, 126, 0.22)' : 'rgba(59, 98, 126, 0.04)',
+          borderWidth: activeCycleKey === 'c2' ? 3 : 1.5
+        },
+        {
+          label: '3.º Ciclo (10–12 años)',
+          data: cycleData.c3.scores,
+          borderColor: activeCycleKey === 'c3' ? '#B85D3B' : 'rgba(184, 93, 59, 0.3)',
+          backgroundColor: activeCycleKey === 'c3' ? 'rgba(184, 93, 59, 0.22)' : 'rgba(184, 93, 59, 0.04)',
+          borderWidth: activeCycleKey === 'c3' ? 3 : 1.5
+        }
+      ];
+
+      devChartInstance = new Chart(ctx, {
+        type: 'radar',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { display: false }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: commonTooltipOptions
+          }
+        }
+      });
+    }
+
+    function renderPsychometricChart() {
+      const ctx = document.getElementById('chartPsychometrics').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            'Escala EDI (Identificación)',
+            'EmQue-CA (Subescala Cognitiva)',
+            'TECA Global (10+ años)',
+            'EmQue-CA Total (9–12 años)',
+            'IECA España (6–12 años)'
+          ].map(l => wrapLabel(l, 16)),
+          datasets: [{
+            label: 'Alfa de Cronbach (α)',
+            data: [0.91, 0.89, 0.86, 0.75, 0.72],
+            backgroundColor: ['#3B627E', '#4A7C63', '#2E5A44', '#4A7C63', '#B85D3B'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { beginAtZero: true, max: 1.0, title: { display: true, text: 'Consistencia interna (α)' } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: commonTooltipOptions
+          }
+        }
+      });
+    }
+
+    function renderStudiesTable(filter) {
+      const tbody = document.getElementById('studiesTableBody');
+      const filtered = filter === 'all' ? studiesData : studiesData.filter(s => s.category === filter);
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-stonewarm/40 transition">
+          <td class="p-3 font-semibold text-ink align-top">${item.study}</td>
+          <td class="p-3 text-inkmuted align-top">${item.sample}</td>
+          <td class="p-3 text-ink align-top">${item.findings}</td>
+          <td class="p-3 text-terracotta font-medium align-top">${item.gap}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderCycleDetail(key) {
+      const data = cycleData[key];
+      const panel = document.getElementById('cycleDetailPanel');
+      panel.innerHTML = `
+        <div class="p-4 rounded-xl bg-stonewarm/60 border border-borderwarm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-serif font-bold text-base sm:text-lg text-ink">${data.title}</h4>
+            <span class="text-xs font-bold text-ghibli bg-ghibli-light px-2.5 py-1 rounded-full">${data.badge}</span>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="bg-paper p-3 rounded-lg border border-borderwarm">
+              <strong class="text-ghibli block mb-0.5">Desarrollo psicoevolutivo y ecosocial:</strong>
+              <span class="text-inkmuted">${data.psico}</span>
+            </div>
+            <div class="bg-paper p-3 rounded-lg border border-borderwarm">
+              <strong class="text-skycalm block mb-0.5">Saberes básicos (RD 157/2022 · Sociedades y territorios):</strong>
+              <span class="text-inkmuted">${data.saberes}</span>
+            </div>
+            <div class="bg-paper p-3 rounded-lg border border-borderwarm">
+              <strong class="text-terracotta block mb-0.5">Sinergia interdisciplinar y referente fílmico:</strong>
+              <span class="text-inkmuted">${data.sinergia}</span>
+            </div>
+          </div>
+        </div>
+      `;
+      renderDevChart(key);
+    }
+
+    function renderFilmsGrid(filter) {
+      const grid = document.getElementById('filmsGrid');
+      const filtered = filter === 'all' ? filmsData : filmsData.filter(f => f.cycles.includes(filter));
+      grid.innerHTML = filtered.map(film => {
+        const badgeClasses = film.statusColor === 'terracotta'
+          ? 'bg-terracotta-light text-terracotta border-terracotta/30'
+          : film.statusColor === 'skycalm'
+          ? 'bg-skycalm-light text-skycalm border-skycalm/30'
+          : 'bg-ghibli-light text-ghibli border-ghibli/30';
+        return `
+          <article class="rounded-xl border border-borderwarm bg-stonewarm/35 p-4 flex flex-col justify-between space-y-3 hover:border-ghibli/60 transition">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-serif font-bold text-base text-ink">${film.title}</h4>
+                  <p class="text-[11px] text-inkmuted">${film.meta}</p>
+                </div>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${badgeClasses} shrink-0">${film.cycleLabel}</span>
+              </div>
+              <div class="text-[11px] font-semibold text-ink bg-paper px-2.5 py-1 rounded border border-borderwarm">
+                🎟️ ${film.ageBadge}
+              </div>
+              <p class="text-xs text-inkmuted"><strong class="text-ink">Ejes CC. SS.:</strong> ${film.axes}</p>
+              <p class="text-xs text-inkmuted"><strong class="text-ghibli">Empatía:</strong> ${film.empathy}</p>
+            </div>
+            <div class="pt-2 border-t border-borderwarm text-[11px] text-terracotta">
+              <strong>Mediación y cautela:</strong> ${film.caution}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateRubricCalculator() {
+      const filter = document.getElementById('rubricAgeFilter').value;
+      const vals = [1, 2, 3, 4, 5, 6].map(i => {
+        const v = parseInt(document.getElementById('dim' + i).value, 10);
+        document.getElementById('valDim' + i).textContent = `${v} / 5`;
+        return v;
+      });
+      const total = vals.reduce((a, b) => a + b, 0);
+      const dim6 = vals[5];
+
+      const box = document.getElementById('rubricResultBox');
+      const badge = document.getElementById('rubricTotalBadge');
+      const title = document.getElementById('rubricVerdictTitle');
+      const desc = document.getElementById('rubricVerdictDesc');
+
+      badge.textContent = `${total} / 30 pts`;
+
+      if (filter === 'noapto') {
+        box.className = 'lg:col-span-5 rounded-2xl border border-terracotta/40 bg-terracotta-light p-5 space-y-3';
+        badge.className = 'text-xl font-bold text-terracotta';
+        title.textContent = '🚫 Excluida de visionado íntegro en Primaria';
+        desc.textContent = 'El filtro ético y de calificación ICAA (+12 o estrés traumático desbordante) prevalece sobre la puntuación numérica. Reservar para Educación Secundaria Obligatoria (ESO).';
+        return;
+      }
+
+      if (filter === 'frontera') {
+        box.className = 'lg:col-span-5 rounded-2xl border border-terracotta/40 bg-terracotta-light p-5 space-y-3';
+        badge.className = 'text-xl font-bold text-terracotta';
+        title.textContent = '⚠️ Frontera +12: Solo fragmentos acotados en 6.º';
+        desc.textContent = 'Por respeto a la calificación ICAA +12, no debe proyectarse íntegramente. Utilizar únicamente secuencias breves seleccionadas bajo el art. 32 TRLPI y con autorización familiar.';
+        return;
+      }
+
+      box.className = 'lg:col-span-5 rounded-2xl border border-ghibli/30 bg-ghibli-light/60 p-5 space-y-3';
+      badge.className = 'text-xl font-bold text-ghibli';
+
+      if (dim6 < 3) {
+        title.textContent = '⚠️ Riesgo de sesgo unidimensional (Baja pertinencia CC. SS.)';
+        desc.textContent = `Aunque obtiene ${total}/30 pts, la dimensión de Ciencias Sociales es inferior a 3. Revise que la película active al menos dos subbloques de Sociedades y territorios y no se reduzca solo a ecología.`;
+      } else if (total >= 27) {
+        title.textContent = '✅ Óptima para 1.º y 2.º Ciclo de Primaria (6–10 años)';
+        desc.textContent = 'Excelente equilibrio entre claridad narrativa, seguridad emocional, ética del cuidado y pertinencia en Ciencias Sociales.';
+      } else if (total >= 23) {
+        title.textContent = '✅ Idónea para 2.º y 3.º Ciclo de Primaria (8–12 años)';
+        desc.textContent = 'Supera el filtro de protección y acredita alta densidad social. Requiere visionado fragmentado y triangulación con fuentes reales.';
+      } else if (total >= 19) {
+        title.textContent = '✅ Apta para 3.º Ciclo (10–12 años) con mediación intensa';
+        desc.textContent = 'Su densidad simbólica o cultural exige contextualización previa, pausas reflexivas y rutinas de toma de perspectiva.';
+      } else {
+        title.textContent = '🚫 No recomendada (Puntuación ≤ 18 puntos)';
+        desc.textContent = 'Insuficiente adecuación pedagógica o curricular para articular una Situación de Aprendizaje en Ciencias Sociales.';
+      }
+    }
+
+    function renderPhaseDetail(phaseNum) {
+      const data = phasesData[phaseNum];
+      const box = document.getElementById('phaseDetailBox');
+      box.innerHTML = `
+        <div class="space-y-1">
+          <div class="text-xs font-bold text-ghibli uppercase tracking-wider">${data.subtitle}</div>
+          <h4 class="font-serif font-bold text-lg text-ink">${data.title}</h4>
+        </div>
+        <ul class="space-y-2 text-xs sm:text-sm text-inkmuted">
+          ${data.points.map(p => `<li class="flex items-start gap-2 bg-paper p-3 rounded-lg border border-borderwarm"><span class="text-ghibli font-bold">✓</span><span>${p}</span></li>`).join('')}
+        </ul>
+      `;
+    }
+
+    function renderSdaDetail(key) {
+      const s = sdaData[key];
+      const box = document.getElementById('sdaContentBox');
+      box.innerHTML = `
+        <div class="p-4 rounded-xl bg-ghibli-light/50 border border-ghibli/25 space-y-2.5">
+          <div class="text-xs font-bold text-ghibli uppercase">${s.curso}</div>
+          <h4 class="font-serif font-bold text-base sm:text-lg text-ink">${s.titulo}</h4>
+          <div class="grid grid-cols-1 gap-2 text-xs">
+            <div class="bg-paper p-2.5 rounded-lg border border-borderwarm"><strong>🎬 Recurso fílmico:</strong> ${s.recurso}</div>
+            <div class="bg-paper p-2.5 rounded-lg border border-borderwarm"><strong>📚 Currículo RD 157/2022:</strong> ${s.curriculo}</div>
+            <div class="bg-paper p-2.5 rounded-lg border border-borderwarm"><strong>🧭 Dinámica de empatía y fuentes:</strong> ${s.dinamica}</div>
+            <div class="bg-paper p-2.5 rounded-lg border border-borderwarm"><strong>🌱 Producto final transferible:</strong> ${s.producto}</div>
+            <div class="bg-paper p-2.5 rounded-lg border border-borderwarm"><strong>📊 Evaluación:</strong> ${s.evaluacion}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProgressionRubric(levelFilter) {
+      const tbody = document.getElementById('progressionRubricBody');
+      const rows = levelFilter === 'all'
+        ? progressionRows
+        : progressionRows.filter(r => String(r.level) === String(levelFilter));
+      tbody.innerHTML = rows.map(r => `
+        <tr class="${r.level === 4 ? 'bg-ghibli-light/40' : 'hover:bg-stonewarm/40'} transition">
+          <td class="p-3 font-bold text-ink align-top">${r.name}</td>
+          <td class="p-3 text-inkmuted align-top">${r.context}</td>
+          <td class="p-3 text-inkmuted align-top">${r.perspective}</td>
+          <td class="p-3 text-inkmuted align-top">${r.affect}</td>
+          <td class="p-3 text-inkmuted align-top">${r.bfi}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderPsychometricCards() {
+      const container = document.getElementById('psychometricCards');
+      container.innerHTML = psychometricList.map(inst => `
+        <div class="p-3.5 rounded-xl bg-stonewarm/55 border border-borderwarm space-y-1.5">
+          <div class="font-bold text-ink text-sm">${inst.name}</div>
+          <div class="text-[11px] text-ghibli font-semibold">${inst.authors}</div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-paper border border-borderwarm font-medium">${inst.age}</span>
+            <span class="px-2 py-0.5 rounded bg-skycalm-light text-skycalm font-semibold">${inst.alpha}</span>
+          </div>
+          <p class="text-inkmuted leading-relaxed pt-1">${inst.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderLegalBox(key) {
+      const item = legalScenarios[key];
+      const box = document.getElementById('legalDetailBox');
+      box.innerHTML = `
+        <div class="font-bold text-sm ${item.badgeColor}">${item.status}</div>
+        <p class="text-inkmuted leading-relaxed"><strong>Marco aplicable:</strong> ${item.conditions}</p>
+        <p class="text-ink leading-relaxed bg-paper p-2.5 rounded-lg border border-borderwarm"><strong>Vía recomendada en Primaria:</strong> ${item.recommendation}</p>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderEmpiricalChart('madrid');
+      renderStudiesTable('all');
+      renderCycleDetail('c1');
+      renderFilmsGrid('all');
+      updateRubricCalculator();
+      renderPhaseDetail(1);
+      renderSdaDetail('sda1');
+      renderProgressionRubric('all');
+      renderPsychometricChart();
+      renderPsychometricCards();
+      renderLegalBox('fragmentos');
+
+      document.getElementById('btnChartMadrid').addEventListener('click', (e) => {
+        e.target.classList.add('tab-active');
+        e.target.classList.remove('text-inkmuted');
+        const other = document.getElementById('btnChartBrechas');
+        other.classList.remove('tab-active');
+        other.classList.add('text-inkmuted');
+        renderEmpiricalChart('madrid');
+      });
+
+      document.getElementById('btnChartBrechas').addEventListener('click', (e) => {
+        e.target.classList.add('tab-active');
+        e.target.classList.remove('text-inkmuted');
+        const other = document.getElementById('btnChartMadrid');
+        other.classList.remove('tab-active');
+        other.classList.add('text-inkmuted');
+        renderEmpiricalChart('brechas');
+      });
+
+      document.querySelectorAll('.study-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.study-filter-btn').forEach(b => {
+            b.classList.remove('tab-active');
+            b.classList.add('bg-stonewarm', 'text-inkmuted');
+          });
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-stonewarm', 'text-inkmuted');
+          renderStudiesTable(btn.dataset.studyFilter);
+        });
+      });
+
+      document.querySelectorAll('.cycle-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cycle-tab-btn').forEach(b => {
+            b.classList.remove('tab-active');
+            b.classList.add('text-inkmuted');
+          });
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-inkmuted');
+          renderCycleDetail(btn.dataset.cycleTab);
+        });
+      });
+
+      document.querySelectorAll('.film-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.film-filter-btn').forEach(b => {
+            b.classList.remove('tab-active');
+            if (!b.dataset.filmFilter.includes('cautela')) {
+              b.classList.add('bg-stonewarm', 'text-inkmuted');
+            }
+          });
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-stonewarm', 'text-inkmuted');
+          renderFilmsGrid(btn.dataset.filmFilter);
+        });
+      });
+
+      document.getElementById('rubricAgeFilter').addEventListener('change', updateRubricCalculator);
+      [1, 2, 3, 4, 5, 6].forEach(i => {
+        document.getElementById('dim' + i).addEventListener('input', updateRubricCalculator);
+      });
+
+      document.querySelectorAll('.phase-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.phase-btn').forEach(b => {
+            b.classList.remove('bg-ghibli', 'text-white', 'border-ghibli');
+            b.classList.add('bg-stonewarm/70', 'text-ink', 'border-borderwarm');
+          });
+          btn.classList.add('bg-ghibli', 'text-white', 'border-ghibli');
+          btn.classList.remove('bg-stonewarm/70', 'text-ink', 'border-borderwarm');
+          renderPhaseDetail(btn.dataset.phase);
+        });
+      });
+
+      document.querySelectorAll('.sda-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sda-btn').forEach(b => {
+            b.classList.remove('tab-active');
+            b.classList.add('text-inkmuted');
+          });
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-inkmuted');
+          renderSdaDetail(btn.dataset.sda);
+        });
+      });
+
+      document.querySelectorAll('.rlevel-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.rlevel-btn').forEach(b => {
+            b.classList.remove('tab-active');
+            b.classList.add('bg-stonewarm', 'text-inkmuted');
+          });
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-stonewarm', 'text-inkmuted');
+          renderProgressionRubric(btn.dataset.rubricLevel);
+        });
+      });
+
+      document.querySelectorAll('.legal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.legal-btn').forEach(b => {
+            b.classList.remove('bg-ghibli', 'text-white', 'border-ghibli');
+            b.classList.add('bg-stonewarm', 'text-ink', 'border-borderwarm');
+          });
+          btn.classList.add('bg-ghibli', 'text-white', 'border-ghibli');
+          btn.classList.remove('bg-stonewarm', 'text-ink', 'border-borderwarm');
+          renderLegalBox(btn.dataset.legal);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
