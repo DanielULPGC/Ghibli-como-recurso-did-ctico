@@ -1,0 +1,6 @@
+{
+  "name": "Ghibli y Empatía · Didáctica de CC. SS. (Canarias)",
+  "description": "Entorno universitario de estudio y taller guiado de Situaciones de Aprendizaje para trabajar la empatía en Ciencias Sociales en Educación Primaria con Studio Ghibli según el currículo de Canarias (Decreto 211/2022 · LOMLOE).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
